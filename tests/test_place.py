@@ -25,10 +25,11 @@ def part(name, old, qty=1, countType="exact"):
     return {"name": name, "oldBox": old, "qty": qty, "countType": countType}
 
 
-# sensor block 4-6 (growth 7-8), power block 9-10 (growth 11-12 = last + 2)
+# sensor block 4-8 (7-8 are growth), power block 9-12 (11-12 are growth)
 PLAN = {
-    "generated": "2026-10-11",
+    "generated": "2026-12-01",
     "rules": {"perBox": 3, "row": 10, "container": 30},
+    "blocks": [{"category": "sensor", "from": 4, "to": 8}, {"category": "power", "from": 9, "to": 12}],
     "boxes": {
         "4": {"category": "sensor", "parts": [part("BME280", 20), part("HC-SR04", 21), part("MPU6050", 22)]},
         "5": {"category": "sensor", "parts": [part("MQ gas sensors", 23, None, "bulk")]},
@@ -49,11 +50,19 @@ def live_all_pending():
 
 
 # ---------------------------------------------------------------- the plan
-def test_blocks_carry_growth_up_to_the_next_block_and_two_after_the_last():
+def test_growth_is_every_number_of_the_block_the_plan_leaves_empty():
     blocks = place.category_blocks(PLAN)
     assert blocks["sensor"]["boxes"] == [4, 5, 6]
     assert blocks["sensor"]["growth"] == [7, 8]
     assert blocks["power"]["growth"] == [11, 12]
+
+
+def test_an_empty_number_between_two_filled_boxes_is_growth_too():
+    # Connectors are 71-82 and 87-90 in the real plan: 83-86 are theirs to grow into.
+    plan = {**PLAN, "boxes": {nb: b for nb, b in PLAN["boxes"].items() if nb != "5"}}
+    assert place.category_blocks(plan)["sensor"]["growth"] == [5, 7, 8]
+    live = [i for i in live_all_pending() if i["name"] != "MQ gas sensors"]
+    assert place.propose_new("sensor", True, plan, live, set())["box"] == 5
 
 
 def test_end_state_counts_what_arrives_not_what_is_there_now():
@@ -106,10 +115,10 @@ def test_a_pile_needs_an_empty_box():
     assert p["kind"] == "growth"
 
 
-def test_overflow_lands_after_the_block_and_says_so():
+def test_overflow_lands_after_the_last_block_and_says_so():
     p = place.propose_new("sensor", True, PLAN, live_all_pending(), {8})
     assert p["kind"] == "overflow"
-    assert p["box"] not in (4, 5, 6, 7, 8, 9, 10)
+    assert p["box"] == 13, "11 and 12 are free, but they are the power row"
     assert any("outside the plan" in w for w in p["warnings"])
 
 

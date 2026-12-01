@@ -26,9 +26,11 @@ Beslisregels, in deze volgorde:
    - een losse hoop (bulk) krijgt een eigen, lege doos; een doos met een hoop
      neemt niets anders;
    - een doos met [BOX FULL] neemt niets;
-   - dan de groeidozen na het blok (de lege nummers tot het volgende blok);
-   - geen ruimte meer: het eerste nummer na het blok dat in het plan en op de
-     plank vrij is, met de waarschuwing dat het blok dan uitloopt.
+   - dan de groeidozen: de nummers van het blok die het plan leeg laat;
+   - geen ruimte meer: het eerste vrije nummer na het laatste blok (131 en
+     verder), met de waarschuwing dat de categorie niet meer in haar blok past.
+     Nooit een vrij nummer van een andere categorie: een rij van 10 houdt één
+     categorie, of twee verwante (Arno, 2026-12-01).
 3. Huishoudelijk (--household): 400-serie, buiten het plan. Eén soort per doos:
    het laagste vrije nummer vanaf 401 (container H1 begint bij 401).
 
@@ -63,7 +65,6 @@ OFFLINE_FORM = ROOT / "data" / "form_responses.csv"
 HOUSEHOLD_BASE = 400          # 400+ = household, outside the plan
 HOUSEHOLD_FIRST = 401         # container H1 = 401-430; 400 itself was never a box
 LABELS_DEFAULT = 90          # app.js LABELS_DEFAULT
-GROWTH_AFTER_LAST = 2        # REORG_PLAN.md: "na elke categorie 2 lege dozen"
 PHOTO_NOTE = "(photo-counted)"
 
 # Words that say nothing about WHICH part it is. Left in, "XY module" matches
@@ -175,19 +176,17 @@ def plan_targets(plan: dict) -> dict[tuple[str, int], int]:
 
 
 def category_blocks(plan: dict) -> dict[str, dict]:
-    """category -> its boxes in the plan, plus the growth boxes behind them."""
-    by_cat: dict[str, list[int]] = {}
-    for nb, b in plan["boxes"].items():
-        by_cat.setdefault(b["category"], []).append(int(nb))
-    order = sorted(by_cat, key=lambda c: min(by_cat[c]))
-    blocks = {}
-    for k, cat in enumerate(order):
-        boxes = sorted(by_cat[cat])
-        hi = boxes[-1]
-        nxt = min(by_cat[order[k + 1]]) if k + 1 < len(order) else hi + GROWTH_AFTER_LAST + 1
-        blocks[cat] = {"boxes": boxes, "growth": list(range(hi + 1, nxt)),
-                       "lo": boxes[0], "hi": hi, "next": nxt}
-    return blocks
+    """category -> the numbers the plan gives it (`blocks`), split into the boxes
+    the plan fills and the growth boxes it leaves empty. Growth can lie between
+    two filled boxes: a block ends where its row ends, not at its last part."""
+    out = {}
+    for b in plan["blocks"]:
+        numbers = range(b["from"], b["to"] + 1)
+        out[b["category"]] = {
+            "boxes": [n for n in numbers if str(n) in plan["boxes"]],
+            "growth": [n for n in numbers if str(n) not in plan["boxes"]],
+            "lo": b["from"], "hi": b["to"]}
+    return out
 
 
 def final_contents(plan: dict, active: list[dict]) -> dict[int, list[dict]]:
@@ -305,12 +304,12 @@ def propose_new(category: str, bulk: bool, plan: dict, active: list[dict], full:
             picks.append({"box": b, "kind": kind, "why": why})
     if not picks:
         used = set(final) | {i["box"] for i in active if i["box"] < HOUSEHOLD_BASE}
-        n = blk["next"]
+        n = max(b["hi"] for b in blocks.values()) + 1
         while n in used or str(n) in plan["boxes"]:
             n += 1
         picks.append({"box": n, "kind": "overflow",
                       "why": f"block {blk['lo']}-{blk['hi']} and its growth boxes are full; "
-                             f"{n} is the first number free in plan and on the shelf"})
+                             f"{n} is the first free number after the last block"})
     home = container_of(blk["lo"])
     for p in picks:
         p.update(_box_report(p["box"], final, active, targets, full, labels_upto))

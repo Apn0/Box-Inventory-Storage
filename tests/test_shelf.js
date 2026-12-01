@@ -183,3 +183,16 @@ test('a plain move is unchanged: carry is the old box count, undo zeroes the new
   const bulk = shelfRows(1, plan, [item(4, "Clips", null, "bulk")], 90, 30).find(x => x.name === "Clips");
   assert.equal(bulk.carry, null);
 });
+
+/* Old and new boxes carry the same numbers and the sheet cannot tell them apart.
+ * Nearly every part comes out of an old box; a part that already lies in a
+ * labelled box and has to move once more (the AC/DC modules, 41 -> 31) says so,
+ * or Arno looks for it in the old box 41. */
+test('a part that moves out of a labelled box is marked as such', () => {
+  const again = {boxes: {"31": {category: "power", parts: [
+    {name: "AC/DC", oldBox: 41, qty: 1, countType: "exact", fromLabelled: true}]},
+    "67": {category: "switch", parts: [{name: "Encoder", oldBox: 41, qty: 1, countType: "exact"}]}}};
+  const list = [item(41, "AC/DC"), item(41, "Encoder")];
+  const labelled = Object.fromEntries(shelfRows(2, again, list, 90, 30).map(r => [r.name, r.labelled]));
+  assert.deepEqual(labelled, {"AC/DC": true, "Encoder": false});
+});

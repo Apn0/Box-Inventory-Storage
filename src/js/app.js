@@ -985,6 +985,7 @@ export function shelfRows(container, plan, list, labelsUpto, size){
         split:   !stays && Boolean(there && here),  // half moved, half still behind
         missing: !found,                            // not on the shelf at all
         waits:   to > labelsUpto,                   // no label for that box yet
+        labelled: Boolean(p.fromLabelled),          // `from` is a new box, not the old one with that number
       });
     }
   }
@@ -1003,7 +1004,7 @@ function shelfRowHTML(r){
     <button class="tick" data-move="${r.idx}"${blocked ? " disabled" : ""}
       aria-label="${r.done ? "Already in" : "Mark as moved to"} box ${r.to}">${r.done ? "✓" : ""}</button>
     <div class="bomhit">${esc(r.name)}
-      <span class="alt">${esc(String(qty))} · from box ${r.from}</span> ${tag}</div>
+      <span class="alt">${esc(String(qty))} · from ${r.labelled ? "new " : ""}box ${r.from}</span> ${tag}</div>
     <div class="to">${r.to}</div>
   </div>`;
 }
