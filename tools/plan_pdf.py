@@ -302,7 +302,7 @@ class Pages:
         for p, n in sorted(todo, key=lambda t: (t[0]["state"] != "again", t[0]["old"], t[1])):
             groups.setdefault((p["state"] != "again", p["old"]), []).append((p, n))
         colw, gap, size, lead = (W - 2 * MX - 2 * 18) / 3, 18, 8.0, 10.4
-        col, y = 0, 0.0
+        col, y, same = 0, 0.0, False
         head = f"Pick list: {len(todo)} parts to carry or check"
 
         def page():
@@ -310,6 +310,14 @@ class Pages:
             self.title(head, "Empty one old box at a time. Left the old box, right the new box. "
                              f"What the sheet already has in its new box on {self.stamp} is left out.")
             col, y = 0, H - 66
+
+        def close():
+            nonlocal same
+            if same:
+                self.text(MX, 12, "same = the old and the new box have the same number, so the app shows it as done: "
+                                  "look whether it is in the new box.", "R", 7.5, INK2)
+            same = False
+            self.c.showPage()
 
         page()
         for (is_old, old), rows in groups.items():
@@ -319,7 +327,7 @@ class Pages:
                 col += 1
                 y = H - 66
                 if col == 3:
-                    self.c.showPage()
+                    close()
                     page()
             x = MX + col * (colw + gap)
             if not is_old:
@@ -339,6 +347,7 @@ class Pages:
                     self.text(x + 37, y - k * lead, ln, "R", size)
                 if p["state"] == "check":
                     self.text(x + colw - 41, y, "same", "R", 6.2, MUTE)
+                    same = True
                 self.c.setFillColor(body(self.cat[n]))
                 self.c.rect(x + colw - 23, y - 2.6, 23, 10.6, 0, 1)
                 self.c.setFillColor(INK)
@@ -346,10 +355,7 @@ class Pages:
                 self.c.drawCentredString(x + colw - 11.5, y, str(n))
                 y -= max(1, len(ls)) * lead + 2.4
             y += 5
-        if any(p["state"] == "check" for p, _ in todo):
-            self.text(MX, 12, "same = the old and the new box have the same number, so the app shows it as done: "
-                              "look whether it is in the new box.", "R", 7.5, INK2)
-        self.c.showPage()
+        close()
 
     def save(self):
         self.overview()
