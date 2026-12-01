@@ -1,13 +1,86 @@
 {
-  "generated": "2026-10-11",
+  "generated": "2026-12-01",
   "rules": {
     "perBox": 3,
     "row": 10,
     "container": 30
   },
+  "blocks": [
+    {
+      "category": "mcu",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "category": "sensor",
+      "from": 4,
+      "to": 20
+    },
+    {
+      "category": "interface",
+      "from": 21,
+      "to": 24
+    },
+    {
+      "category": "driver",
+      "from": 25,
+      "to": 30
+    },
+    {
+      "category": "power",
+      "from": 31,
+      "to": 40
+    },
+    {
+      "category": "motor",
+      "from": 41,
+      "to": 50
+    },
+    {
+      "category": "display",
+      "from": 51,
+      "to": 55
+    },
+    {
+      "category": "comms",
+      "from": 56,
+      "to": 60
+    },
+    {
+      "category": "switch",
+      "from": 61,
+      "to": 70
+    },
+    {
+      "category": "connector",
+      "from": 71,
+      "to": 90
+    },
+    {
+      "category": "mechanical",
+      "from": 91,
+      "to": 102
+    },
+    {
+      "category": "fastener",
+      "from": 103,
+      "to": 120
+    },
+    {
+      "category": "material",
+      "from": 121,
+      "to": 127
+    },
+    {
+      "category": "tool",
+      "from": 128,
+      "to": 130
+    }
+  ],
   "boxes": {
     "1": {
       "category": "mcu",
+      "label": "ESP boards",
       "parts": [
         {
           "name": "ESP32-C3 OLED module",
@@ -31,6 +104,7 @@
     },
     "4": {
       "category": "sensor",
+      "label": "Vibration",
       "parts": [
         {
           "name": "Coil-type vibration sensors (spring vibration switch modules)",
@@ -42,17 +116,19 @@
     },
     "5": {
       "category": "sensor",
+      "label": "Gas",
       "parts": [
         {
           "name": "MQ gas sensors (MQ-7/MQ-3/MQ-135)",
           "oldBox": 6,
-          "qty": null,
-          "countType": "bulk"
+          "qty": 3,
+          "countType": "exact"
         }
       ]
     },
     "6": {
       "category": "sensor",
+      "label": "Voltage",
       "parts": [
         {
           "name": "Two-wire voltage sensor modules + 7-seg display",
@@ -64,17 +140,20 @@
     },
     "7": {
       "category": "sensor",
+      "label": "Heart rate",
       "parts": [
         {
           "name": "Heart-rate/BO sensor module",
           "oldBox": 7,
           "qty": null,
-          "countType": "bulk"
+          "countType": "bulk",
+          "seen": "2026-10-13"
         }
       ]
     },
     "8": {
       "category": "sensor",
+      "label": "Force",
       "parts": [
         {
           "name": "Bar load cell (0.5 kg)",
@@ -89,22 +168,17 @@
           "countType": "exact"
         },
         {
-          "name": "MPS20N0040D pressure sensor module",
-          "oldBox": 116,
-          "qty": 3,
+          "name": "Pressure-sensitive strip",
+          "oldBox": 12,
+          "qty": 1,
           "countType": "exact"
         }
       ]
     },
     "9": {
       "category": "sensor",
+      "label": "Light",
       "parts": [
-        {
-          "name": "Pressure-sensitive strip",
-          "oldBox": 12,
-          "qty": 1,
-          "countType": "exact"
-        },
         {
           "name": "IR receiver module",
           "oldBox": 43,
@@ -116,11 +190,18 @@
           "oldBox": 84,
           "qty": 1,
           "countType": "exact"
+        },
+        {
+          "name": "VEML7700",
+          "oldBox": 11,
+          "qty": 1,
+          "countType": "exact"
         }
       ]
     },
     "10": {
       "category": "sensor",
+      "label": "Current, reed",
       "parts": [
         {
           "name": "Magnetic switch",
@@ -129,32 +210,27 @@
           "countType": "exact"
         },
         {
-          "name": "Vibration switch module",
-          "oldBox": 39,
-          "qty": 1,
+          "name": "INA219 current/voltage sensor",
+          "oldBox": 5,
+          "qty": 3,
           "countType": "exact"
         },
         {
-          "name": "INA219 current/voltage sensor",
-          "oldBox": 5,
-          "qty": 2,
+          "name": "Reed sensor",
+          "oldBox": 43,
+          "qty": 1,
           "countType": "exact"
         }
       ]
     },
     "11": {
       "category": "sensor",
+      "label": "Sound, touch",
       "parts": [
         {
           "name": "audio-wave sensor",
           "oldBox": 11,
           "qty": 1,
-          "countType": "exact"
-        },
-        {
-          "name": "BME280 Environmental Sensor",
-          "oldBox": 100,
-          "qty": 3,
           "countType": "exact"
         },
         {
@@ -167,6 +243,7 @@
     },
     "12": {
       "category": "sensor",
+      "label": "Air, UV",
       "parts": [
         {
           "name": "Electronic candle light module",
@@ -190,6 +267,7 @@
     },
     "13": {
       "category": "sensor",
+      "label": "Gyro, hall",
       "parts": [
         {
           "name": "gyro+accelerometer (unknown)",
@@ -204,19 +282,20 @@
           "countType": "exact"
         },
         {
-          "name": "HC-SR04",
-          "oldBox": 11,
-          "qty": 1,
+          "name": "Hall sensor module (HW-477)",
+          "oldBox": 39,
+          "qty": 5,
           "countType": "exact"
         }
       ]
     },
     "14": {
       "category": "sensor",
+      "label": "Motion",
       "parts": [
         {
-          "name": "LM393 comparator module (AO/DO, trimpot)",
-          "oldBox": 11,
+          "name": "Vibration switch module",
+          "oldBox": 39,
           "qty": 1,
           "countType": "exact"
         },
@@ -227,8 +306,8 @@
           "countType": "exact"
         },
         {
-          "name": "RD-03D",
-          "oldBox": 12,
+          "name": "tilt sensor",
+          "oldBox": 11,
           "qty": 1,
           "countType": "exact"
         }
@@ -236,16 +315,17 @@
     },
     "15": {
       "category": "sensor",
+      "label": "Distance",
       "parts": [
         {
-          "name": "Reed sensor",
-          "oldBox": 43,
+          "name": "HC-SR04",
+          "oldBox": 11,
           "qty": 1,
           "countType": "exact"
         },
         {
-          "name": "tilt sensor",
-          "oldBox": 11,
+          "name": "RD-03D",
+          "oldBox": 12,
           "qty": 1,
           "countType": "exact"
         },
@@ -259,30 +339,62 @@
     },
     "16": {
       "category": "sensor",
+      "label": "GPS, compare",
       "parts": [
+        {
+          "name": "LM393 comparator module (AO/DO, trimpot)",
+          "oldBox": 11,
+          "qty": 1,
+          "countType": "exact"
+        },
         {
           "name": "u-blox NEO-6M GPS module + patch antenna",
           "oldBox": 7,
           "qty": 1,
           "countType": "exact"
+        }
+      ]
+    },
+    "17": {
+      "category": "sensor",
+      "label": "Climate, press.",
+      "parts": [
+        {
+          "name": "MPS20N0040D pressure sensor module",
+          "oldBox": 116,
+          "qty": 3,
+          "countType": "exact"
         },
         {
-          "name": "VEML7700",
-          "oldBox": 11,
+          "name": "BME280 Environmental Sensor",
+          "oldBox": 100,
+          "qty": 3,
+          "countType": "exact"
+        }
+      ]
+    },
+    "21": {
+      "category": "interface",
+      "label": "Load-cell amp",
+      "parts": [
+        {
+          "name": "USB-C USB-to-TTL serial adapter module",
+          "oldBox": 10,
+          "qty": 1,
+          "countType": "exact"
+        },
+        {
+          "name": "HX711 load-cell amplifier module",
+          "oldBox": 12,
           "qty": 1,
           "countType": "exact"
         }
       ]
     },
-    "19": {
+    "22": {
       "category": "interface",
+      "label": "ADC",
       "parts": [
-        {
-          "name": "PCM1808 I2S stereo ADC module",
-          "oldBox": 122,
-          "qty": 1,
-          "countType": "exact"
-        },
         {
           "name": "ADS1115 16-bit I2C ADC module (bi-sided, purple breakout)",
           "oldBox": 12,
@@ -294,58 +406,7 @@
           "oldBox": 12,
           "qty": 2,
           "countType": "exact"
-        }
-      ]
-    },
-    "20": {
-      "category": "interface",
-      "parts": [
-        {
-          "name": "5-way navigation tactile switch breakout (UP/DOWN/LEFT/RIGHT/center)",
-          "oldBox": 11,
-          "qty": 1,
-          "countType": "exact"
         },
-        {
-          "name": "I2C rotary encoder module (white breakout)",
-          "oldBox": 11,
-          "qty": 2,
-          "countType": "exact"
-        },
-        {
-          "name": "USB-C breakout boards",
-          "oldBox": 10,
-          "qty": 8,
-          "countType": "exact"
-        }
-      ]
-    },
-    "21": {
-      "category": "interface",
-      "parts": [
-        {
-          "name": "USB-C USB-to-TTL serial adapter module",
-          "oldBox": 10,
-          "qty": 1,
-          "countType": "exact"
-        },
-        {
-          "name": "HW-477 modules",
-          "oldBox": 39,
-          "qty": 5,
-          "countType": "exact"
-        },
-        {
-          "name": "HX711 load-cell amplifier module",
-          "oldBox": 12,
-          "qty": 5,
-          "countType": "exact"
-        }
-      ]
-    },
-    "22": {
-      "category": "interface",
-      "parts": [
         {
           "name": "SKU7810",
           "oldBox": 12,
@@ -354,8 +415,21 @@
         }
       ]
     },
+    "23": {
+      "category": "interface",
+      "label": "Audio ADC",
+      "parts": [
+        {
+          "name": "PCM1808 I2S stereo ADC module",
+          "oldBox": 122,
+          "qty": 1,
+          "countType": "exact"
+        }
+      ]
+    },
     "25": {
       "category": "driver",
+      "label": "PWM",
       "parts": [
         {
           "name": "HW-070 PWM controller (black)",
@@ -367,6 +441,7 @@
     },
     "26": {
       "category": "driver",
+      "label": "Motor speed",
       "parts": [
         {
           "name": "Red DC motor speed controller",
@@ -378,6 +453,7 @@
     },
     "27": {
       "category": "driver",
+      "label": "MOSFETs",
       "parts": [
         {
           "name": "XY-MOS MOSFET module",
@@ -401,11 +477,12 @@
     },
     "28": {
       "category": "driver",
+      "label": "H-bridge, relay",
       "parts": [
         {
           "name": "TC1508A dual DC motor driver module (2-channel H-bridge)",
           "oldBox": 45,
-          "qty": 6,
+          "qty": 1,
           "countType": "exact"
         },
         {
@@ -424,13 +501,8 @@
     },
     "29": {
       "category": "driver",
+      "label": "Stepper drivers",
       "parts": [
-        {
-          "name": "Solid state relay (SSR) module",
-          "oldBox": 23,
-          "qty": 3,
-          "countType": "exact"
-        },
         {
           "name": "Bits from Bytes stepper driver",
           "oldBox": 15,
@@ -440,14 +512,9 @@
         {
           "name": "TMC2209 stepper driver",
           "oldBox": 13,
-          "qty": 6,
+          "qty": 2,
           "countType": "exact"
-        }
-      ]
-    },
-    "30": {
-      "category": "driver",
-      "parts": [
+        },
         {
           "name": "ULN2003",
           "oldBox": 12,
@@ -456,8 +523,59 @@
         }
       ]
     },
+    "30": {
+      "category": "driver",
+      "label": "Solid-state relay",
+      "parts": [
+        {
+          "name": "Solid state relay (SSR) module",
+          "oldBox": 23,
+          "qty": 3,
+          "countType": "exact"
+        }
+      ]
+    },
+    "31": {
+      "category": "power",
+      "label": "AC/DC",
+      "parts": [
+        {
+          "name": "AC/DC converter module (5V, 3.5W)",
+          "oldBox": 41,
+          "qty": 1,
+          "countType": "exact",
+          "fromLabelled": true
+        },
+        {
+          "name": "AC/DC converter module (5V, 2A)",
+          "oldBox": 41,
+          "qty": 1,
+          "countType": "exact",
+          "fromLabelled": true
+        }
+      ]
+    },
+    "32": {
+      "category": "power",
+      "label": "Meters",
+      "parts": [
+        {
+          "name": "USB-C power meter module (OLED, purple)",
+          "oldBox": 10,
+          "qty": 1,
+          "countType": "exact"
+        },
+        {
+          "name": "V meter with 7-seg display",
+          "oldBox": 8,
+          "qty": 8,
+          "countType": "exact"
+        }
+      ]
+    },
     "33": {
       "category": "power",
+      "label": "Solar",
       "parts": [
         {
           "name": "Solar charge module (outdoor lights)",
@@ -469,6 +587,7 @@
     },
     "34": {
       "category": "power",
+      "label": "18650",
       "parts": [
         {
           "name": "18650 charger module",
@@ -492,6 +611,7 @@
     },
     "35": {
       "category": "power",
+      "label": "Buck",
       "parts": [
         {
           "name": "DC-DC step-down (buck) converter modules (Mini-360 / HW-187)",
@@ -502,12 +622,12 @@
         {
           "name": "DC-DC step-down (buck) converter modules (MP1584)",
           "oldBox": 70,
-          "qty": 5,
+          "qty": 3,
           "countType": "exact"
         },
         {
-          "name": "PD65W step-down fast-charge module (USB-C + DC5521)",
-          "oldBox": 117,
+          "name": "Step-down converter",
+          "oldBox": 9,
           "qty": 1,
           "countType": "exact"
         }
@@ -515,13 +635,8 @@
     },
     "36": {
       "category": "power",
+      "label": "1-cell chargers",
       "parts": [
-        {
-          "name": "Step-down converter",
-          "oldBox": 9,
-          "qty": 1,
-          "countType": "exact"
-        },
         {
           "name": "Li-ion battery level indicator module (4-LED)",
           "oldBox": 127,
@@ -538,6 +653,7 @@
     },
     "37": {
       "category": "power",
+      "label": "2S/3S, CR6030L",
       "parts": [
         {
           "name": "2S lithium-ion charger module",
@@ -561,29 +677,25 @@
     },
     "38": {
       "category": "power",
+      "label": "CC/CV, PD65W",
       "parts": [
+        {
+          "name": "PD65W step-down fast-charge module (USB-C + DC5521)",
+          "oldBox": 117,
+          "qty": 1,
+          "countType": "exact"
+        },
         {
           "name": "DC-DC buck converter module (CC/CV, max 35V)",
           "oldBox": 43,
           "qty": 1,
-          "countType": "exact"
-        },
-        {
-          "name": "USB-C power meter module (OLED, purple)",
-          "oldBox": 10,
-          "qty": 1,
-          "countType": "exact"
-        },
-        {
-          "name": "V meter with 7-seg display",
-          "oldBox": 8,
-          "qty": 8,
           "countType": "exact"
         }
       ]
     },
     "39": {
       "category": "power",
+      "label": "Boost",
       "parts": [
         {
           "name": "USB-A power module (screw terminal + DIP)",
@@ -594,7 +706,7 @@
         {
           "name": "MT3608 DC-DC step-up (boost) converter module",
           "oldBox": 43,
-          "qty": 2,
+          "qty": 6,
           "countType": "exact"
         },
         {
@@ -607,6 +719,7 @@
     },
     "40": {
       "category": "power",
+      "label": "PD trigger, AAA",
       "parts": [
         {
           "name": "Micro USB-C PD trigger module",
@@ -629,18 +742,8 @@
       ]
     },
     "41": {
-      "category": "power",
-      "parts": [
-        {
-          "name": "AC/DC converter module (5V, 3.5W)",
-          "oldBox": 119,
-          "qty": 1,
-          "countType": "exact"
-        }
-      ]
-    },
-    "44": {
       "category": "motor",
+      "label": "Small DC motors",
       "parts": [
         {
           "name": "Small brushed DC motor",
@@ -653,18 +756,31 @@
           "oldBox": 42,
           "qty": 1,
           "countType": "exact"
-        },
+        }
+      ]
+    },
+    "42": {
+      "category": "motor",
+      "label": "Vibration motors",
+      "parts": [
+        {
+          "name": "Vibration motor module",
+          "oldBox": 5,
+          "qty": 4,
+          "countType": "exact"
+        }
+      ]
+    },
+    "43": {
+      "category": "motor",
+      "label": "Gear motors, servos",
+      "parts": [
         {
           "name": "Micro DC gear motor",
           "oldBox": 42,
           "qty": 2,
           "countType": "exact"
-        }
-      ]
-    },
-    "45": {
-      "category": "motor",
-      "parts": [
+        },
         {
           "name": "Micro DC gear motor w/ gearbox + encoder board",
           "oldBox": 42,
@@ -672,11 +788,29 @@
           "countType": "exact"
         },
         {
+          "name": "SG90 9g micro servo kit",
+          "oldBox": 42,
+          "qty": 3,
+          "countType": "exact"
+        }
+      ]
+    },
+    "44": {
+      "category": "motor",
+      "label": "Servo kit",
+      "parts": [
+        {
           "name": "Micro servo kit (SG90 9g + horns)",
           "oldBox": 102,
           "qty": 1,
           "countType": "exact"
-        },
+        }
+      ]
+    },
+    "45": {
+      "category": "motor",
+      "label": "Servo kit",
+      "parts": [
         {
           "name": "Micro servo kit (SG90 9g + horns)",
           "oldBox": 103,
@@ -687,52 +821,91 @@
     },
     "46": {
       "category": "motor",
+      "label": "CD/DVD stepper",
       "parts": [
-        {
-          "name": "SG90 9g micro servo kit",
-          "oldBox": 42,
-          "qty": 3,
-          "countType": "exact"
-        },
         {
           "name": "CD/DVD drive optical head carriage with 4-wire stepper motor",
           "oldBox": 95,
           "qty": 1,
-          "countType": "exact"
-        },
-        {
-          "name": "Micro stepper motor",
-          "oldBox": 40,
-          "qty": 9,
           "countType": "exact"
         }
       ]
     },
     "47": {
       "category": "motor",
+      "label": "Micro steppers",
       "parts": [
         {
-          "name": "Mini stepper motor (4-wire / 4-pole), 0.75 mm shaft, ~1.85 mm gear",
+          "name": "Micro stepper motor",
           "oldBox": 40,
-          "qty": 6,
+          "qty": 8,
           "countType": "exact"
-        },
+        }
+      ]
+    },
+    "48": {
+      "category": "motor",
+      "label": "Fan",
+      "parts": [
         {
           "name": "12V 40mm 2-wire fan 0.10A",
           "oldBox": 35,
           "qty": 1,
           "countType": "exact"
-        },
+        }
+      ]
+    },
+    "49": {
+      "category": "motor",
+      "label": "Mini steppers",
+      "parts": [
         {
-          "name": "Vibration motor module",
-          "oldBox": 5,
-          "qty": 4,
+          "name": "Mini stepper motor (4-wire / 4-pole), 0.75 mm shaft, ~1.85 mm gear",
+          "oldBox": 40,
+          "qty": 9,
           "countType": "exact"
         }
       ]
     },
-    "50": {
+    "51": {
       "category": "display",
+      "label": "COB strips",
+      "parts": [
+        {
+          "name": "COB LED light bar",
+          "oldBox": 47,
+          "qty": 2,
+          "countType": "exact"
+        },
+        {
+          "name": "COB LED filament (3V, 6500K, white)",
+          "oldBox": 47,
+          "qty": 10,
+          "countType": "exact"
+        }
+      ]
+    },
+    "52": {
+      "category": "display",
+      "label": "COB + strip conn.",
+      "parts": [
+        {
+          "name": "COB LED module",
+          "oldBox": 104,
+          "qty": 6,
+          "countType": "exact"
+        },
+        {
+          "name": "4-pin LED strip connector",
+          "oldBox": 16,
+          "qty": 5,
+          "countType": "exact"
+        }
+      ]
+    },
+    "53": {
+      "category": "display",
+      "label": "Loose LEDs",
       "parts": [
         {
           "name": "Rectangular LEDs (R/G/Y/B)",
@@ -742,55 +915,16 @@
         }
       ]
     },
-    "51": {
+    "54": {
       "category": "display",
+      "label": "LED modules",
       "parts": [
-        {
-          "name": "COB LED module",
-          "oldBox": 104,
-          "qty": 6,
-          "countType": "exact"
-        },
-        {
-          "name": "COB LED light bar",
-          "oldBox": 47,
-          "qty": 2,
-          "countType": "exact"
-        },
         {
           "name": "Traffic-light LED module (Red/Yellow/Green + GND, 4-pin)",
           "oldBox": 46,
           "qty": 1,
           "countType": "exact"
-        }
-      ]
-    },
-    "52": {
-      "category": "display",
-      "parts": [
-        {
-          "name": "4-pin LED strip connector",
-          "oldBox": 16,
-          "qty": 5,
-          "countType": "exact"
         },
-        {
-          "name": "COB LED filament (3V, 6500K, white)",
-          "oldBox": 47,
-          "qty": 10,
-          "countType": "exact"
-        },
-        {
-          "name": "I2C OLED display module (0.96\", 128×64, white)",
-          "oldBox": 120,
-          "qty": 1,
-          "countType": "exact"
-        }
-      ]
-    },
-    "53": {
-      "category": "display",
-      "parts": [
         {
           "name": "555 timer LED flasher module",
           "oldBox": 39,
@@ -805,19 +939,33 @@
         }
       ]
     },
+    "55": {
+      "category": "display",
+      "label": "Displays",
+      "parts": [
+        {
+          "name": "I2C OLED display module (0.96\", 128×64, white)",
+          "oldBox": 120,
+          "qty": 1,
+          "countType": "exact"
+        }
+      ]
+    },
     "56": {
       "category": "comms",
+      "label": "IR sender",
       "parts": [
         {
           "name": "IR transmitter module",
           "oldBox": 7,
-          "qty": null,
-          "countType": "bulk"
+          "qty": 1,
+          "countType": "exact"
         }
       ]
     },
     "57": {
       "category": "comms",
+      "label": "Wi-Fi",
       "parts": [
         {
           "name": "UART Wi-Fi module",
@@ -829,29 +977,19 @@
     },
     "58": {
       "category": "comms",
+      "label": "Laser diodes",
       "parts": [
         {
           "name": "Laser diode module",
           "oldBox": 84,
           "qty": 8,
           "countType": "exact"
-        },
-        {
-          "name": "Retractable RJ-45 cable reel",
-          "oldBox": 108,
-          "qty": 1,
-          "countType": "exact"
-        },
-        {
-          "name": "RJ-45 connector (single)",
-          "oldBox": 108,
-          "qty": 1,
-          "countType": "exact"
         }
       ]
     },
     "59": {
       "category": "comms",
+      "label": "Earpiece",
       "parts": [
         {
           "name": "Walkie-talkie earpiece (in-ear bud)",
@@ -861,8 +999,21 @@
         }
       ]
     },
+    "61": {
+      "category": "switch",
+      "label": "5-way nav",
+      "parts": [
+        {
+          "name": "5-way navigation tactile switch breakout (UP/DOWN/LEFT/RIGHT/center)",
+          "oldBox": 11,
+          "qty": 1,
+          "countType": "exact"
+        }
+      ]
+    },
     "62": {
       "category": "switch",
+      "label": "Limit switches",
       "parts": [
         {
           "name": "Limit switches (roller-lever microswitches)",
@@ -874,6 +1025,7 @@
     },
     "63": {
       "category": "switch",
+      "label": "Key switch",
       "parts": [
         {
           "name": "2-pin key lock toggle switch",
@@ -886,24 +1038,13 @@
           "oldBox": 33,
           "qty": 2,
           "countType": "exact"
-        },
-        {
-          "name": "Potentiometer knob (loose)",
-          "oldBox": 99,
-          "qty": 1,
-          "countType": "exact"
         }
       ]
     },
     "64": {
       "category": "switch",
+      "label": "Slide, limit",
       "parts": [
-        {
-          "name": "Potentiometer module w/ knob + screw terminals",
-          "oldBox": 34,
-          "qty": 1,
-          "countType": "exact"
-        },
         {
           "name": "Limit switch (SIWIG microswitch, no lever)",
           "oldBox": 21,
@@ -915,18 +1056,19 @@
           "oldBox": 31,
           "qty": 1,
           "countType": "exact"
-        }
-      ]
-    },
-    "65": {
-      "category": "switch",
-      "parts": [
+        },
         {
           "name": "Linear slide switch (small)",
           "oldBox": 31,
           "qty": 1,
           "countType": "exact"
-        },
+        }
+      ]
+    },
+    "65": {
+      "category": "switch",
+      "label": "Toggle, push",
+      "parts": [
         {
           "name": "6-pin ON-OFF-ON toggle switch",
           "oldBox": 31,
@@ -943,6 +1085,7 @@
     },
     "66": {
       "category": "switch",
+      "label": "Potentiometers",
       "parts": [
         {
           "name": "Panel-mount rotary potentiometer (small body)",
@@ -966,7 +1109,14 @@
     },
     "67": {
       "category": "switch",
+      "label": "Encoders, button",
       "parts": [
+        {
+          "name": "I2C rotary encoder module (white breakout)",
+          "oldBox": 11,
+          "qty": 2,
+          "countType": "exact"
+        },
         {
           "name": "Rotary encoder module (KY-040, push-button)",
           "oldBox": 41,
@@ -976,39 +1126,36 @@
         {
           "name": "Illuminated panel-mount metal pushbutton switch",
           "oldBox": 115,
-          "qty": 2,
+          "qty": 1,
           "countType": "exact"
         }
       ]
     },
-    "69": {
-      "category": "connector",
+    "68": {
+      "category": "switch",
+      "label": "Pot module, knob",
       "parts": [
         {
-          "name": "Alligator clips",
-          "oldBox": 4,
-          "qty": null,
-          "countType": "bulk"
-        }
-      ]
-    },
-    "70": {
-      "category": "connector",
-      "parts": [
+          "name": "Potentiometer knob (loose)",
+          "oldBox": 99,
+          "qty": 1,
+          "countType": "exact"
+        },
         {
-          "name": "Alligator clips",
-          "oldBox": 4,
-          "qty": null,
-          "countType": "bulk"
+          "name": "Potentiometer module w/ knob + screw terminals",
+          "oldBox": 34,
+          "qty": 1,
+          "countType": "exact"
         }
       ]
     },
     "71": {
       "category": "connector",
+      "label": "Alligator clips",
       "parts": [
         {
-          "name": "Barrel nut / cross-dowel threaded connector (with spring ball detent)",
-          "oldBox": 84,
+          "name": "Alligator clips",
+          "oldBox": 4,
           "qty": null,
           "countType": "bulk"
         }
@@ -1016,10 +1163,11 @@
     },
     "72": {
       "category": "connector",
+      "label": "Alligator clips",
       "parts": [
         {
-          "name": "D2 push-in wire connectors set 1",
-          "oldBox": 17,
+          "name": "Alligator clips",
+          "oldBox": 4,
           "qty": null,
           "countType": "bulk"
         }
@@ -1027,17 +1175,25 @@
     },
     "73": {
       "category": "connector",
+      "label": "Alligator wires",
       "parts": [
         {
-          "name": "D2 push-in wire connectors set 2",
-          "oldBox": 18,
-          "qty": null,
-          "countType": "bulk"
+          "name": "Alligator clip jumper wire (red)",
+          "oldBox": 57,
+          "qty": 1,
+          "countType": "exact"
+        },
+        {
+          "name": "Alligator clip jumper wires (red, green)",
+          "oldBox": 56,
+          "qty": 2,
+          "countType": "exact"
         }
       ]
     },
     "74": {
       "category": "connector",
+      "label": "Header pins",
       "parts": [
         {
           "name": "Header pins (straight + 90°)",
@@ -1049,6 +1205,7 @@
     },
     "75": {
       "category": "connector",
+      "label": "Terminal blocks",
       "parts": [
         {
           "name": "Terminal blocks (kroonsteentjes)",
@@ -1060,52 +1217,31 @@
     },
     "76": {
       "category": "connector",
+      "label": "D2 push-in 1",
       "parts": [
         {
-          "name": "DC barrel connector (female)",
-          "oldBox": 38,
-          "qty": 10,
-          "countType": "exact"
-        },
-        {
-          "name": "DC barrel connector (male)",
-          "oldBox": 37,
-          "qty": 10,
-          "countType": "exact"
-        },
-        {
-          "name": "Alligator clip jumper wire (red)",
-          "oldBox": 57,
-          "qty": 1,
-          "countType": "exact"
+          "name": "D2 push-in wire connectors set 1",
+          "oldBox": 17,
+          "qty": null,
+          "countType": "bulk"
         }
       ]
     },
     "77": {
       "category": "connector",
+      "label": "D2 push-in 2",
       "parts": [
         {
-          "name": "Alligator clip jumper wires (red, green)",
-          "oldBox": 56,
-          "qty": 2,
-          "countType": "exact"
-        },
-        {
-          "name": "Flexible shaft coupling",
-          "oldBox": 55,
-          "qty": 2,
-          "countType": "exact"
-        },
-        {
-          "name": "USB-C solder coupling",
-          "oldBox": 10,
-          "qty": 2,
-          "countType": "exact"
+          "name": "D2 push-in wire connectors set 2",
+          "oldBox": 18,
+          "qty": null,
+          "countType": "bulk"
         }
       ]
     },
     "78": {
       "category": "connector",
+      "label": "HDMI",
       "parts": [
         {
           "name": "HDMI male-only dongle (4K UHD branded)",
@@ -1129,33 +1265,41 @@
     },
     "79": {
       "category": "connector",
+      "label": "USB",
       "parts": [
         {
-          "name": "IEC panel-mount AC power inlet (3-pin)",
-          "oldBox": 123,
-          "qty": 1,
+          "name": "USB-C breakout boards",
+          "oldBox": 10,
+          "qty": 8,
           "countType": "exact"
         },
         {
-          "name": "IEC panel-mount AC power inlet (3-pin)",
-          "oldBox": 124,
-          "qty": 1,
+          "name": "USB-C solder coupling",
+          "oldBox": 10,
+          "qty": 2,
           "countType": "exact"
         },
         {
-          "name": "XT60 panel-mount connector",
-          "oldBox": 125,
-          "qty": 4,
+          "name": "USB-A to USB-C adapter",
+          "oldBox": 107,
+          "qty": 1,
           "countType": "exact"
         }
       ]
     },
     "80": {
       "category": "connector",
+      "label": "RJ-45, audio",
       "parts": [
         {
-          "name": "XT60 panel-mount connector",
-          "oldBox": 126,
+          "name": "Retractable RJ-45 cable reel",
+          "oldBox": 108,
+          "qty": 1,
+          "countType": "exact"
+        },
+        {
+          "name": "RJ-45 connector (single)",
+          "oldBox": 108,
           "qty": 1,
           "countType": "exact"
         },
@@ -1164,21 +1308,22 @@
           "oldBox": 112,
           "qty": 1,
           "countType": "exact"
-        },
-        {
-          "name": "DC barrel plug adapters (same input, 8 assorted output sizes)",
-          "oldBox": 106,
-          "qty": 8,
-          "countType": "exact"
         }
       ]
     },
     "81": {
       "category": "connector",
+      "label": "XT60",
       "parts": [
         {
-          "name": "USB-A to USB-C adapter",
-          "oldBox": 107,
+          "name": "XT60 panel-mount connector",
+          "oldBox": 125,
+          "qty": 4,
+          "countType": "exact"
+        },
+        {
+          "name": "XT60 panel-mount connector",
+          "oldBox": 126,
           "qty": 1,
           "countType": "exact"
         },
@@ -1191,13 +1336,73 @@
         {
           "name": "XT60 connector (male/female mixed)",
           "oldBox": 24,
-          "qty": 3,
+          "qty": 6,
           "countType": "exact"
         }
       ]
     },
+    "82": {
+      "category": "connector",
+      "label": "IEC mains",
+      "parts": [
+        {
+          "name": "IEC panel-mount AC power inlet (3-pin)",
+          "oldBox": 123,
+          "qty": 1,
+          "countType": "exact"
+        },
+        {
+          "name": "IEC panel-mount AC power inlet (3-pin)",
+          "oldBox": 124,
+          "qty": 1,
+          "countType": "exact"
+        }
+      ]
+    },
+    "87": {
+      "category": "connector",
+      "label": "DC adapters",
+      "parts": [
+        {
+          "name": "DC barrel plug adapters (same input, 8 assorted output sizes)",
+          "oldBox": 106,
+          "qty": 8,
+          "countType": "exact"
+        }
+      ]
+    },
+    "88": {
+      "category": "connector",
+      "label": "DC barrel F",
+      "parts": [
+        {
+          "name": "DC barrel connector (female)",
+          "oldBox": 38,
+          "qty": 9,
+          "countType": "exact"
+        }
+      ]
+    },
+    "89": {
+      "category": "connector",
+      "label": "DC barrel M",
+      "parts": [
+        {
+          "name": "DC barrel connector (male)",
+          "oldBox": 37,
+          "qty": 8,
+          "countType": "exact"
+        }
+      ]
+    },
+    "90": {
+      "category": "connector",
+      "label": "Lever splices",
+      "parts": []
+    },
     "91": {
       "category": "mechanical",
+      "label": "Large gears",
       "parts": [
         {
           "name": "Large white plastic gears (assorted)",
@@ -1209,6 +1414,7 @@
     },
     "92": {
       "category": "mechanical",
+      "label": "Medium gears",
       "parts": [
         {
           "name": "Medium white plastic gears (assorted)",
@@ -1220,6 +1426,7 @@
     },
     "93": {
       "category": "mechanical",
+      "label": "Mixed parts",
       "parts": [
         {
           "name": "Assorted mechanical parts (mixed, uncounted; includes brackets, rails, misc hardware)",
@@ -1231,6 +1438,7 @@
     },
     "94": {
       "category": "mechanical",
+      "label": "Small gears",
       "parts": [
         {
           "name": "Small white plastic gears (assorted; includes 2 worm gears)",
@@ -1242,34 +1450,12 @@
     },
     "95": {
       "category": "mechanical",
+      "label": "GT2 pulleys",
       "parts": [
-        {
-          "name": "Aluminum disk (~43×43 mm rounded square)",
-          "oldBox": 58,
-          "qty": 1,
-          "countType": "exact"
-        },
         {
           "name": "GT2 timing-belt pulley (aluminum, flanged)",
           "oldBox": 48,
-          "qty": 4,
-          "countType": "exact"
-        },
-        {
-          "name": "Spur gear (black, plastic)",
-          "oldBox": 51,
           "qty": 1,
-          "countType": "exact"
-        }
-      ]
-    },
-    "96": {
-      "category": "mechanical",
-      "parts": [
-        {
-          "name": "Timing belt pulleys, black plastic (6 mm belt width)",
-          "oldBox": 77,
-          "qty": 2,
           "countType": "exact"
         },
         {
@@ -1286,13 +1472,14 @@
         }
       ]
     },
-    "97": {
+    "96": {
       "category": "mechanical",
+      "label": "Belts, pulleys",
       "parts": [
         {
-          "name": "Conical gear (funnel-shaped, plastic)",
-          "oldBox": 50,
-          "qty": 1,
+          "name": "Timing belt pulleys, black plastic (6 mm belt width)",
+          "oldBox": 77,
+          "qty": 2,
           "countType": "exact"
         },
         {
@@ -1309,12 +1496,37 @@
         }
       ]
     },
-    "98": {
+    "97": {
       "category": "mechanical",
+      "label": "Gears",
       "parts": [
+        {
+          "name": "Spur gear (black, plastic)",
+          "oldBox": 51,
+          "qty": 1,
+          "countType": "exact"
+        },
+        {
+          "name": "Conical gear (funnel-shaped, plastic)",
+          "oldBox": 50,
+          "qty": 1,
+          "countType": "exact"
+        },
         {
           "name": "Spur gear (translucent, plastic)",
           "oldBox": 51,
+          "qty": 1,
+          "countType": "exact"
+        }
+      ]
+    },
+    "98": {
+      "category": "mechanical",
+      "label": "Gear, disk, tube",
+      "parts": [
+        {
+          "name": "Aluminum disk (~43×43 mm rounded square)",
+          "oldBox": 58,
           "qty": 1,
           "countType": "exact"
         },
@@ -1325,20 +1537,21 @@
           "countType": "exact"
         },
         {
-          "name": "Brass 3D-printer nozzle tips (assorted)",
-          "oldBox": 83,
-          "qty": 4,
+          "name": "Stainless steel 304 tube (OD 12 mm, ID 10 mm, L 32 mm)",
+          "oldBox": 79,
+          "qty": 1,
           "countType": "exact"
         }
       ]
     },
     "99": {
       "category": "mechanical",
+      "label": "Bearing, coupling",
       "parts": [
         {
-          "name": "Flexible tubing (1.5 m, 0.8 mm ID, 1.6 mm OD)",
-          "oldBox": 97,
-          "qty": 1,
+          "name": "Flexible shaft coupling",
+          "oldBox": 55,
+          "qty": 2,
           "countType": "exact"
         },
         {
@@ -1357,23 +1570,31 @@
     },
     "100": {
       "category": "mechanical",
+      "label": "Tubing, nozzles",
       "parts": [
+        {
+          "name": "Brass 3D-printer nozzle tips (assorted)",
+          "oldBox": 83,
+          "qty": 4,
+          "countType": "exact"
+        },
+        {
+          "name": "Flexible tubing (1.5 m, 0.8 mm ID, 1.6 mm OD)",
+          "oldBox": 97,
+          "qty": 1,
+          "countType": "exact"
+        },
         {
           "name": "Small clear elastic bands",
           "oldBox": 96,
           "qty": 8,
-          "countType": "exact"
-        },
-        {
-          "name": "Stainless steel 304 tube (OD 12 mm, ID 10 mm, L 32 mm)",
-          "oldBox": 79,
-          "qty": 1,
           "countType": "exact"
         }
       ]
     },
     "103": {
       "category": "fastener",
+      "label": "Drill stoppers",
       "parts": [
         {
           "name": "Drill-bit stoppers + flanges",
@@ -1385,10 +1606,11 @@
     },
     "104": {
       "category": "fastener",
+      "label": "Barrel nuts",
       "parts": [
         {
-          "name": "Scrap metal parts (broken/snapped drill bits and taps)",
-          "oldBox": 61,
+          "name": "Barrel nut / cross-dowel threaded connector (with spring ball detent)",
+          "oldBox": 84,
           "qty": null,
           "countType": "bulk"
         }
@@ -1396,6 +1618,7 @@
     },
     "105": {
       "category": "fastener",
+      "label": "Mounting hw",
       "parts": [
         {
           "name": "Assorted mounting hardware (nylon washers/spacers, hex standoffs female-female M3.5×26mm total / 20mm body, assorted bolts)",
@@ -1407,6 +1630,7 @@
     },
     "106": {
       "category": "fastener",
+      "label": "Screws <20",
       "parts": [
         {
           "name": "Screws <20 mm length",
@@ -1418,6 +1642,7 @@
     },
     "107": {
       "category": "fastener",
+      "label": "Screws 20+",
       "parts": [
         {
           "name": "Screws ≥20 mm length",
@@ -1429,6 +1654,7 @@
     },
     "108": {
       "category": "fastener",
+      "label": "10 mm nuts",
       "parts": [
         {
           "name": "Like about the 10 mm nut and it's circular nut",
@@ -1440,6 +1666,7 @@
     },
     "109": {
       "category": "fastener",
+      "label": "M6 bolts+nuts",
       "parts": [
         {
           "name": "M6 bolts + M6 nuts",
@@ -1451,6 +1678,7 @@
     },
     "110": {
       "category": "fastener",
+      "label": "Small bolts",
       "parts": [
         {
           "name": "Small bolts (<=M5) + few M6",
@@ -1462,6 +1690,7 @@
     },
     "111": {
       "category": "fastener",
+      "label": "Countersunk",
       "parts": [
         {
           "name": "Countersink bit (HSS 6, hex shank)",
@@ -1476,22 +1705,47 @@
           "countType": "exact"
         },
         {
-          "name": "M3 hex standoffs (female-female), incl. 2× M3 bolts",
-          "oldBox": 82,
+          "name": "M10 countersunk (flat-head) bolts",
+          "oldBox": 86,
           "qty": 2,
+          "countType": "exact"
+        },
+        {
+          "name": "M10 countersunk (flat-head) bolts",
+          "oldBox": 87,
+          "qty": 5,
           "countType": "exact"
         }
       ]
     },
     "112": {
       "category": "fastener",
+      "label": "M3-M5 bolts",
       "parts": [
         {
-          "name": "Small flat washers",
-          "oldBox": 38,
+          "name": "M3 bolts",
+          "oldBox": 62,
+          "qty": 6,
+          "countType": "exact"
+        },
+        {
+          "name": "M4 bolt",
+          "oldBox": 63,
           "qty": 1,
           "countType": "exact"
         },
+        {
+          "name": "M5 bolts",
+          "oldBox": 64,
+          "qty": 1,
+          "countType": "exact"
+        }
+      ]
+    },
+    "113": {
+      "category": "fastener",
+      "label": "M6-M8 bolts",
+      "parts": [
         {
           "name": "M6 bolts (mixed head styles)",
           "oldBox": 65,
@@ -1499,38 +1753,22 @@
           "countType": "exact"
         },
         {
-          "name": "M10 countersunk (flat-head) bolts",
-          "oldBox": 86,
-          "qty": 2,
-          "countType": "exact"
-        }
-      ]
-    },
-    "113": {
-      "category": "fastener",
-      "parts": [
-        {
-          "name": "M10 countersunk (flat-head) bolts",
-          "oldBox": 87,
-          "qty": 5,
+          "name": "Loose bolts (unidentified)",
+          "oldBox": 26,
+          "qty": 4,
           "countType": "exact"
         },
         {
-          "name": "M2 hex standoffs (metal, male-female)",
-          "oldBox": 88,
-          "qty": 20,
-          "countType": "exact"
-        },
-        {
-          "name": "Nut",
-          "oldBox": 38,
-          "qty": 10,
+          "name": "M8 bolts",
+          "oldBox": 66,
+          "qty": 3,
           "countType": "exact"
         }
       ]
     },
     "114": {
       "category": "fastener",
+      "label": "Taps, M2",
       "parts": [
         {
           "name": "M2 nuts (52) + M1 nuts (2)",
@@ -1547,29 +1785,30 @@
         {
           "name": "Tap bits (6-piece set)",
           "oldBox": 1,
-          "qty": 5,
+          "qty": 6,
           "countType": "exact"
         }
       ]
     },
     "115": {
       "category": "fastener",
+      "label": "Taps, standoffs",
       "parts": [
         {
-          "name": "Tap bits (M2 + M2.5)",
-          "oldBox": 1,
+          "name": "M3 hex standoffs (female-female), incl. 2× M3 bolts",
+          "oldBox": 82,
           "qty": 2,
           "countType": "exact"
         },
         {
-          "name": "Large flat washers (unidentified)",
-          "oldBox": 38,
-          "qty": 3,
+          "name": "M2 hex standoffs (metal, male-female)",
+          "oldBox": 88,
+          "qty": 20,
           "countType": "exact"
         },
         {
-          "name": "Loose bolts (unidentified)",
-          "oldBox": 26,
+          "name": "Tap bits (M2 + M2.5)",
+          "oldBox": 1,
           "qty": 4,
           "countType": "exact"
         }
@@ -1577,6 +1816,7 @@
     },
     "116": {
       "category": "fastener",
+      "label": "Lock washers",
       "parts": [
         {
           "name": "M2 lock washers (stainless)",
@@ -1589,41 +1829,37 @@
           "oldBox": 38,
           "qty": 1,
           "countType": "exact"
-        },
-        {
-          "name": "M3 bolts",
-          "oldBox": 62,
-          "qty": 6,
-          "countType": "exact"
         }
       ]
     },
     "117": {
       "category": "fastener",
+      "label": "Nuts",
       "parts": [
         {
-          "name": "M4 bolt",
-          "oldBox": 63,
-          "qty": 1,
-          "countType": "exact"
-        },
-        {
-          "name": "M5 bolts",
-          "oldBox": 64,
-          "qty": 1,
-          "countType": "exact"
-        },
-        {
-          "name": "M8 bolts",
-          "oldBox": 66,
-          "qty": 3,
+          "name": "Nut",
+          "oldBox": 38,
+          "qty": 10,
           "countType": "exact"
         }
       ]
     },
     "118": {
       "category": "fastener",
+      "label": "Washers",
       "parts": [
+        {
+          "name": "Small flat washers",
+          "oldBox": 38,
+          "qty": 1,
+          "countType": "exact"
+        },
+        {
+          "name": "Large flat washers (unidentified)",
+          "oldBox": 38,
+          "qty": 3,
+          "countType": "exact"
+        },
         {
           "name": "Washer",
           "oldBox": 38,
@@ -1634,6 +1870,7 @@
     },
     "121": {
       "category": "material",
+      "label": "Aluminium",
       "parts": [
         {
           "name": "Aluminum scraps (small pieces)",
@@ -1645,6 +1882,7 @@
     },
     "122": {
       "category": "material",
+      "label": "Brass",
       "parts": [
         {
           "name": "Brass scraps (small pieces)",
@@ -1656,6 +1894,7 @@
     },
     "123": {
       "category": "material",
+      "label": "Copper wire",
       "parts": [
         {
           "name": "Copper wire scraps (fine multi-strand)",
@@ -1667,6 +1906,7 @@
     },
     "124": {
       "category": "material",
+      "label": "PVA",
       "parts": [
         {
           "name": "PVA flakes / granules",
@@ -1678,6 +1918,7 @@
     },
     "125": {
       "category": "material",
+      "label": "Foam",
       "parts": [
         {
           "name": "Adhesive foam mounting strip for sensors",
@@ -1693,8 +1934,21 @@
         }
       ]
     },
+    "126": {
+      "category": "material",
+      "label": "Scrap metal",
+      "parts": [
+        {
+          "name": "Scrap metal parts (broken/snapped drill bits and taps)",
+          "oldBox": 61,
+          "qty": null,
+          "countType": "bulk"
+        }
+      ]
+    },
     "128": {
       "category": "tool",
+      "label": "Accessories",
       "parts": [
         {
           "name": "Assorted small tool accessories (hex/driver bits + retractable hook)",
@@ -1706,6 +1960,7 @@
     },
     "129": {
       "category": "tool",
+      "label": "Hemming tape",
       "parts": [
         {
           "name": "Iron-on hemming tape (fabric)",
@@ -1717,6 +1972,7 @@
     },
     "130": {
       "category": "tool",
+      "label": "Bit set",
       "parts": [
         {
           "name": "Small tools bit set",

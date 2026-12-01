@@ -1,4 +1,4 @@
-const CACHE_NAME = 'box-inventory-v4';
+const CACHE_NAME = 'box-inventory-v5';
 
 const ASSETS = [
   './',
